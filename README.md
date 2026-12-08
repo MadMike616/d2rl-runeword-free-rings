@@ -1,5 +1,7 @@
 # Runeword-Free Rings
 
+Current release: **1.0.4**. Windows x64; **D2RLoader 1.4.1-beta / Plugin ABI 5**. Built with PluginSDK 0.5.0, pinned to `8d6bf3633554800f0f870d9ae84fc1935ce223a3`. Existing native byte/layout validation remains enabled.
+
 An offline Reign of the Warlock set for D2RLoader mods. The Unruned Oath has
 six rings. The equip requirements are Dawn (40), Dusk (45),
 Horizon (50), Zenith (55), Midnight (60), and Eclipse (65). All have drop
@@ -79,9 +81,9 @@ Remove those files or merge later edits you want to keep.
 
 ## Compatibility
 
-Requires D2RLoader Plugin SDK 0.4.0 / ABI 4, game-thread callbacks, and the
+Requires D2RLoader Plugin SDK 0.5.0 / ABI 5, game-thread callbacks, and the
 validated native stat adapters. Uses ItemDetails for the runeword check when
-available. On D2RLoader 1.3.1-beta it uses the verified native item flag.
+available. On D2RLoader 1.4.1-beta it uses the verified native item flag.
 The native adapters have been verified on D2R 3.4.95032 with D2RLoader
 1.3.1-beta.
 
@@ -89,7 +91,7 @@ The native adapters have been verified on D2R 3.4.95032 with D2RLoader
 
 The source archive includes the C++ plugin and installer, the Windows
 resource script, the embedded data generator and translations, the
-D2RLoader Plugin SDK 0.4.0 headers, and the licenses and native hook
+D2RLoader Plugin SDK 0.5.0 headers, and the licenses and native hook
 inventory. The reference directory contains the generated installer header
 for the release DLL.
 
@@ -126,3 +128,8 @@ After successful first-run setup, the plugin records a completion token in its T
 An existing complete installation is recognized without duplicating ring rows. Legacy Cube-recipe cleanup is performed only during setup.
 
 To rerun setup intentionally, close the game and set `complete = false` in the relevant token section (`[installation]` by default).
+
+
+If you redistribute this plugin or a modified version, credit to **MadMike** in your README or release description is appreciated. This credit is optional under the MIT License and is not an additional license condition. MIT's copyright and license notice requirements still apply.
+
+ABI 5 configuration: embedded defaults include `[iht] exclude = false`; existing exclusion choices and settings are retained. A previously absent loader TOML can be created from these defaults on first load.

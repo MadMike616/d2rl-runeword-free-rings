@@ -6,11 +6,11 @@
 |---|---|
 | Plugin name | Runeword-Free Rings |
 | Plugin ID | runeword-free-rings |
-| Release version | 1.0.2 |
-| Inventory updated | 2026-11-27 |
-| Source revision | v1.0.2 release source |
-| D2R build(s) audited | 3.4.95032 with D2RLoader 1.3.1-beta |
-| D2RLoader SDK / Plugin ABI | 0.4.0 / 4 |
+| Release version | 1.0.4 |
+| Inventory updated | 2026-12-08 |
+| Source revision | Release runtime/config SHA-256 90dd43ec78fe316b8ee7355c2249f3d66438936a207686e9d42fadc9c0cb6bf4 |
+| D2R build(s) audited | D2R 3.4.95032 / loader-Core 1.4.1 read-only code capture; live feature retest pending |
+| D2RLoader SDK / Plugin ABI | SDK 0.5.0, ABI 5 |
 | Audit status | Complete |
 
 ## Scope and method
@@ -25,15 +25,15 @@ builder slots allow the Oath to format its text before display.
 | Site ID | Type | Target | Address / identifier | Operation | Guard / validation | Source reference | Notes |
 |---|---|---|---|---|---|---|---|
 
-| H-01 | shared slot | Item tooltip text builder | RVA 0x3E2AF58 | Call through the previous slot target and format the returned Oath text | Native thunk and call-site bytes, executable target, atomic pointer swap, localized text match, equipped item identity, and checked native string assignment | src/plugin.cpp InstallNativeTooltip, BuildOathTooltip | Restores the previous target on unload when the slot is still owned by this plugin. |
-| H-02 | shared slot | Equipped comparison tooltip text builder | RVA 0x3E2AF60 | Call through the previous slot target and format the returned Oath comparison text | Native thunk and call-site bytes, executable target, atomic pointer swap, localized text match, equipped slot, and checked native string assignment | src/plugin.cpp InstallNativeTooltip, BuildOathComparison | Restores the previous target on unload when the slot is still owned by this plugin. |
+| H-01 | shared slot | Item tooltip text builder | RVA 0x3E2B950 | Call through the previous slot target and format the returned Oath text | Native thunk and call-site bytes, executable target, atomic pointer swap, localized text match, equipped item identity, and checked native string assignment | src/plugin.cpp InstallNativeTooltip, BuildOathTooltip | Restores the previous target on unload when the slot is still owned by this plugin. |
+| H-02 | shared slot | Equipped comparison tooltip text builder | RVA 0x3E2B958 | Call through the previous slot target and format the returned Oath comparison text | Native thunk and call-site bytes, executable target, atomic pointer swap, localized text match, equipped slot, and checked native string assignment | src/plugin.cpp InstallNativeTooltip, BuildOathComparison | Restores the previous target on unload when the slot is still owned by this plugin. |
 
 ## Known collision overlaps
 
 | Other plugin | Shared target | Relationship | Evidence / notes |
 |---|---|---|---|
 
-| Perfect Frame | RVAs 0x3E2AF58 and 0x3E2AF60 | Same slots | `D2R-Tools-main/plugins/perfect-frame/src/plugin.cpp` swaps both slots. The Oath hooks call through the targets already installed by Perfect Frame. |
+| Perfect Frame | RVAs 0x3E2B950 and 0x3E2B958 | Same slots | `D2R-Tools-main/plugins/perfect-frame/src/plugin.cpp` swaps both slots. The Oath hooks call through the targets already installed by Perfect Frame. |
 
 ## Audit notes
 
@@ -70,3 +70,10 @@ Version 1.0.1 validates and matches TXT table headers by name.
 Hook sites and guards are unchanged.
 
 Release 1.0.2 source review: TOML installation completion and configuration mirroring add no native hook, patch, vtable, or OS input-hook targets. Hook-site changes since the previous release: none. Startup completion was checked in the testing environment; the existing native validation limits above still apply.
+
+ABI 5 migration (2026-12-06): source-owned hook sites and expected-byte witnesses are retained from this plugin's own baseline. Rebuilt for D2RLoader 1.4.0-beta. Existing audit limitations remain; in-game verification is pending.
+
+2026-12-07 loader 1.4.1 repair: Requalified named wide-stat export witnesses, unchanged state-mask layout witnesses at their moved locations, and both native tooltip slots/thunks/call sites. Aura ownership, state identity, runeword suppression and chained tooltip behavior retained. In-game feature/lifecycle checks remain pending. Historical audit notes above describe their stated baseline, not new runtime validation.
+
+
+Release preparation 2026-12-08: verified against the authoritative repaired source. Native profiles, assembly adapters, interception addresses and expected byte contracts are unchanged. Only the normal-probability Release build is distributed.

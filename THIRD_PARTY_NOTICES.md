@@ -1,8 +1,8 @@
 # Third-party notices
 
-The source archive includes the D2RLoader Plugin SDK 0.4.0 headers and
+The source archive includes the D2RLoader Plugin SDK 0.5.0 headers and
 documentation. Its MIT license is included at
-`PluginSDK/SDK-0.4.0/LICENSE` in that archive. [D2RLoader Plugin SDK](https://github.com/D2RLoader/PluginSDK)
+`PluginSDK/SDK-0.5.0/LICENSE` in that archive. [D2RLoader Plugin SDK](https://github.com/D2RLoader/PluginSDK)
 
 The local game and player-lookup byte witnesses are adapted from the MIT-licensed Drop Logger and its RuffnecKk-D2RLoader-Suite reference, with the local game pointer cross-checked against Pyre-Flies' Floating Damage native contract. The state lookup call witness and stat-list identity field offsets are adapted from the MIT-licensed Buff HUD. These are native layout references, not installed hook sites.
 

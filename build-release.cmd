@@ -9,10 +9,10 @@ if /I not "%VSCMD_ARG_TGT_ARCH%"=="x64" (
     exit /b 2
 )
 set "RINGS_OUTPUT=%~f1"
-set "RINGS_SDK=%~dp0PluginSDK\SDK-0.4.0\include"
-if not exist "%RINGS_SDK%\D2RLPlugin\api.h" set "RINGS_SDK=%~dp0..\PluginSDK\SDK-0.4.0\include"
+set "RINGS_SDK="
+if not "%D2RL_SDK_ROOT%"=="" set "RINGS_SDK=%D2RL_SDK_ROOT%\include"
 if not exist "%RINGS_SDK%\D2RLPlugin\api.h" (
-    echo D2RLoader Plugin SDK 0.4.0 headers were not found in or beside the source folder.
+    echo Set D2RL_SDK_ROOT to the approved PluginSDK 0.5.0 source directory.
     exit /b 2
 )
 if not exist "%RINGS_OUTPUT%" mkdir "%RINGS_OUTPUT%"
