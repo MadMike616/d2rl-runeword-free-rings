@@ -1,4 +1,6 @@
-# Runeword-Free Rings 1.0.4
+# Changelog
+
+## 1.0.4
 
 - Restore ring-pair effects and tooltip compatibility with D2RLoader 1.4.1.
 - Retain runeword suppression, aura ownership and original ring requirements.
